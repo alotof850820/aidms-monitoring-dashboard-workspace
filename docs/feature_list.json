@@ -1,0 +1,21 @@
+{
+  "activeFeatureId": "aidms-monitoring-dashboard",
+  "features": [
+    {
+      "id": "aidms-monitoring-dashboard",
+      "name": "AIDMS System Monitoring Dashboard",
+      "status": "in_progress",
+      "phase": "implemented-awaiting-review",
+      "sourceSpec": "spec.json",
+      "summary": "Built an interview-ready React/TypeScript monitoring dashboard, reusable ChartComponents package, and Node.js metrics API.",
+      "lastVerified": "2026-06-29",
+      "verification": [
+        "npm test",
+        "npm run typecheck",
+        "npm run build",
+        "Invoke-RestMethod http://localhost:3001/api/health",
+        "Playwright browser check for http://127.0.0.1:5173/"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,107 @@
+html,
+body,
+#root {
+  min-height: 100%;
+}
+
+body {
+  margin: 0;
+}
+
+.app-shell {
+  background:
+    linear-gradient(180deg, rgba(0, 108, 103, 0.08), rgba(247, 248, 246, 0) 280px),
+    #f7f8f6;
+  min-height: 100vh;
+  padding: 32px 0;
+}
+
+.dashboard-header {
+  align-items: center;
+  display: flex;
+  gap: 16px;
+  justify-content: space-between;
+}
+
+.loading-panel,
+.metric-panel,
+.chart-panel {
+  background: rgba(255, 255, 255, 0.94);
+  border: 1px solid rgba(30, 41, 59, 0.1);
+  border-radius: 8px;
+}
+
+.loading-panel {
+  align-items: center;
+  display: flex;
+  gap: 14px;
+  padding: 18px 20px;
+}
+
+.metric-grid,
+.gauge-grid,
+.chart-grid {
+  display: grid;
+  gap: 16px;
+}
+
+.metric-grid,
+.gauge-grid {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.chart-grid {
+  grid-template-columns: minmax(0, 2fr) minmax(320px, 1fr);
+}
+
+.metric-panel,
+.chart-panel {
+  min-width: 0;
+  padding: 20px;
+}
+
+.metric-panel {
+  min-height: 142px;
+}
+
+.chart-panel {
+  overflow: hidden;
+}
+
+.chart-panel-wide {
+  min-height: 340px;
+}
+
+@media (max-width: 960px) {
+  .metric-grid,
+  .gauge-grid,
+  .chart-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .chart-panel-wide {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 640px) {
+  .app-shell {
+    padding: 18px 0;
+  }
+
+  .dashboard-header {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .metric-grid,
+  .gauge-grid,
+  .chart-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .metric-panel,
+  .chart-panel {
+    padding: 16px;
+  }
+}

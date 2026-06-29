@@ -1,0 +1,355 @@
+{
+  "$schema": "https://example.local/schemas/frontend-interview-spec.json",
+  "version": "0.1.0",
+  "status": "draft",
+  "source": {
+    "document": "frontend_interview.pdf",
+    "path": "C:\\Users\\User\\Downloads\\frontend_interview.pdf",
+    "summary": "Interview assignment for a React/TypeScript system monitoring dashboard and reusable chart component package."
+  },
+  "project": {
+    "name": "AIDMS System Monitoring Dashboard",
+    "description": "A local demo application that shows real-time style system metrics using a reusable chart component library.",
+    "primaryGoal": "Deliver a clear, interview-ready implementation that demonstrates frontend architecture, reusable components, data visualization, API integration, error handling, and responsive design.",
+    "language": "TypeScript",
+    "runtime": "Node.js",
+    "uiFramework": "@mui/material",
+    "chartLibrary": "@mui/x-charts"
+  },
+  "deliverables": [
+    {
+      "id": "chart-components-package",
+      "name": "ChartComponents",
+      "type": "local npm package",
+      "path": "ChartComponents/",
+      "required": true,
+      "contents": [
+        "src/LineChart.tsx",
+        "src/BarChart.tsx",
+        "src/GaugeChart.tsx",
+        "src/types.ts",
+        "src/validation.ts",
+        "package.json",
+        "README.md"
+      ]
+    },
+    {
+      "id": "demo-app",
+      "name": "DemoApp",
+      "type": "React demo application",
+      "path": "DemoApp/",
+      "required": true,
+      "contents": [
+        "src/",
+        "package.json",
+        "README.md"
+      ]
+    },
+    {
+      "id": "backend-api",
+      "name": "System metrics API",
+      "type": "Node.js backend",
+      "path": "server.js",
+      "required": true
+    },
+    {
+      "id": "root-readme",
+      "name": "Installation and test guide",
+      "type": "documentation",
+      "path": "README.md",
+      "required": true
+    }
+  ],
+  "features": [
+    {
+      "id": "F001",
+      "name": "Reusable chart component library",
+      "priority": "P0",
+      "description": "Create a local npm package named ChartComponents that exposes reusable LineChart, BarChart, and GaugeChart components.",
+      "requirements": [
+        "Use React and TypeScript.",
+        "Use @mui/material for layout, empty states, and error presentation.",
+        "Use @mui/x-charts for chart rendering.",
+        "Expose strongly typed component props.",
+        "Validate input data before rendering.",
+        "Show a user-friendly error message when data is missing, malformed, or incompatible with the selected chart type.",
+        "Keep components reusable outside the demo dashboard."
+      ],
+      "acceptanceCriteria": [
+        "LineChart renders valid time-series data.",
+        "BarChart renders valid category/value data.",
+        "GaugeChart renders a single percentage or bounded numeric metric.",
+        "Each component renders an error state instead of crashing when given invalid data.",
+        "The package can be imported and used by DemoApp."
+      ]
+    },
+    {
+      "id": "F002",
+      "name": "System monitoring backend API",
+      "priority": "P0",
+      "description": "Create a simple Node.js API that provides CPU, memory, disk, and trend data for the dashboard.",
+      "requirements": [
+        "Provide metrics through HTTP JSON endpoints.",
+        "Support at least three test scenarios: normal, warning, and critical.",
+        "Return deterministic scenario data for interview testing.",
+        "Return timestamps for trend chart rendering.",
+        "Include a health endpoint for quick backend verification."
+      ],
+      "acceptanceCriteria": [
+        "node server.js starts the backend locally.",
+        "GET /api/health returns an ok response.",
+        "GET /api/metrics returns current metric snapshots and chart-ready trend data.",
+        "GET /api/scenarios returns all available test scenarios.",
+        "GET /api/scenarios/:id returns the selected scenario or a clear 404 error."
+      ]
+    },
+    {
+      "id": "F003",
+      "name": "Responsive monitoring dashboard",
+      "priority": "P0",
+      "description": "Build a React dashboard that consumes the backend API and visualizes system metrics with ChartComponents.",
+      "requirements": [
+        "Show CPU, memory, and disk usage as gauges.",
+        "Show recent metric history as a line chart.",
+        "Show resource comparison as a bar chart.",
+        "Refresh metric data automatically.",
+        "Allow switching among test scenarios.",
+        "Display loading, API error, and empty-data states.",
+        "Use responsive layout for desktop, tablet, and mobile widths."
+      ],
+      "acceptanceCriteria": [
+        "npm start launches the frontend application.",
+        "The dashboard loads locally in under 2 seconds after the dev server is ready.",
+        "Charts render correctly for all supported scenarios.",
+        "The layout remains readable on mobile and desktop viewport sizes.",
+        "Data refresh is visible without a full page reload."
+      ]
+    },
+    {
+      "id": "F004",
+      "name": "Interview-ready documentation",
+      "priority": "P1",
+      "description": "Document setup, startup, test scenarios, validation steps, and architecture choices.",
+      "requirements": [
+        "Document dependency installation.",
+        "Document backend startup with node server.js.",
+        "Document frontend startup with npm start.",
+        "Describe the ChartComponents package structure.",
+        "Describe the three test scenarios.",
+        "Describe manual performance and responsive-design checks."
+      ],
+      "acceptanceCriteria": [
+        "A reviewer can install and run the project from README.md.",
+        "README.md explains how to verify chart rendering, error handling, data updates, and responsive design.",
+        "README.md maps the submitted files to the interview assignment requirements."
+      ]
+    }
+  ],
+  "dataContracts": {
+    "ChartData": {
+      "description": "Shared chart input accepted by the reusable chart components.",
+      "shape": {
+        "title": "string",
+        "series": [
+          {
+            "id": "string",
+            "label": "string",
+            "data": [
+              {
+                "x": "string | number",
+                "y": "number"
+              }
+            ]
+          }
+        ],
+        "categories": [
+          "string"
+        ],
+        "value": "number",
+        "min": "number",
+        "max": "number",
+        "unit": "string"
+      },
+      "rules": [
+        "LineChart requires at least one series with at least two data points.",
+        "BarChart requires categories and numeric values with matching lengths.",
+        "GaugeChart requires value, min, and max where min is less than max.",
+        "All charts reject NaN, Infinity, missing labels, and empty datasets."
+      ]
+    },
+    "MetricSnapshot": {
+      "description": "Current system metric values for dashboard summary cards and gauges.",
+      "shape": {
+        "timestamp": "ISO-8601 string",
+        "cpu": {
+          "usagePercent": "number",
+          "status": "normal | warning | critical"
+        },
+        "memory": {
+          "usagePercent": "number",
+          "usedGb": "number",
+          "totalGb": "number",
+          "status": "normal | warning | critical"
+        },
+        "disk": {
+          "usagePercent": "number",
+          "usedGb": "number",
+          "totalGb": "number",
+          "status": "normal | warning | critical"
+        }
+      }
+    },
+    "MetricScenario": {
+      "description": "A deterministic dataset used to verify dashboard behavior.",
+      "shape": {
+        "id": "normal | warning | critical",
+        "name": "string",
+        "description": "string",
+        "snapshot": "MetricSnapshot",
+        "history": [
+          "MetricSnapshot"
+        ]
+      }
+    }
+  },
+  "api": {
+    "baseUrl": "http://localhost:3001",
+    "endpoints": [
+      {
+        "method": "GET",
+        "path": "/api/health",
+        "description": "Backend health check.",
+        "response": {
+          "ok": true,
+          "service": "system-metrics-api"
+        }
+      },
+      {
+        "method": "GET",
+        "path": "/api/metrics",
+        "description": "Returns the default current metrics and history dataset.",
+        "response": {
+          "scenario": "MetricScenario"
+        }
+      },
+      {
+        "method": "GET",
+        "path": "/api/scenarios",
+        "description": "Returns metadata for all available test scenarios.",
+        "response": {
+          "scenarios": [
+            {
+              "id": "string",
+              "name": "string",
+              "description": "string"
+            }
+          ]
+        }
+      },
+      {
+        "method": "GET",
+        "path": "/api/scenarios/:id",
+        "description": "Returns one deterministic scenario by id.",
+        "response": {
+          "scenario": "MetricScenario"
+        },
+        "errors": [
+          {
+            "status": 404,
+            "code": "SCENARIO_NOT_FOUND"
+          }
+        ]
+      }
+    ]
+  },
+  "testScenarios": [
+    {
+      "id": "normal",
+      "name": "Normal load",
+      "purpose": "Verify the happy path with stable system usage.",
+      "expectedMetricRanges": {
+        "cpuPercent": "20-45",
+        "memoryPercent": "35-60",
+        "diskPercent": "30-55"
+      },
+      "expectedStatus": "normal"
+    },
+    {
+      "id": "warning",
+      "name": "Warning load",
+      "purpose": "Verify warning colors, labels, and chart scaling.",
+      "expectedMetricRanges": {
+        "cpuPercent": "65-80",
+        "memoryPercent": "70-84",
+        "diskPercent": "70-84"
+      },
+      "expectedStatus": "warning"
+    },
+    {
+      "id": "critical",
+      "name": "Critical load",
+      "purpose": "Verify critical states and high-usage visualization.",
+      "expectedMetricRanges": {
+        "cpuPercent": "85-98",
+        "memoryPercent": "85-98",
+        "diskPercent": "85-98"
+      },
+      "expectedStatus": "critical"
+    }
+  ],
+  "nonFunctionalRequirements": {
+    "performance": [
+      "Initial dashboard page load must be under 2 seconds in local development after servers are running.",
+      "Avoid unnecessary full-page reloads during metric refresh.",
+      "Keep chart datasets small enough for smooth local rendering."
+    ],
+    "responsiveDesign": [
+      "Desktop layout should show multiple metric panels in one row when space allows.",
+      "Tablet layout should use two-column grouping where practical.",
+      "Mobile layout should stack panels vertically with readable chart labels."
+    ],
+    "accessibility": [
+      "Use semantic headings for dashboard sections.",
+      "Use readable contrast for normal, warning, and critical states.",
+      "Do not communicate status by color alone; include text labels."
+    ],
+    "maintainability": [
+      "Keep chart rendering logic inside ChartComponents.",
+      "Keep API fetching and dashboard composition inside DemoApp.",
+      "Keep backend scenario data separate from route handlers when practical."
+    ]
+  },
+  "validationPlan": {
+    "install": [
+      "npm install"
+    ],
+    "backend": [
+      "node server.js",
+      "Open http://localhost:3001/api/health",
+      "Open http://localhost:3001/api/metrics"
+    ],
+    "frontend": [
+      "npm start",
+      "Open the local frontend URL in a browser"
+    ],
+    "manualChecks": [
+      "Use browser developer tools to confirm local page load is under 2 seconds.",
+      "Switch among normal, warning, and critical scenarios.",
+      "Confirm CPU, memory, and disk charts update without a full reload.",
+      "Resize the viewport to verify desktop, tablet, and mobile layouts.",
+      "Pass invalid chart data in the demo area and confirm an error message renders."
+    ]
+  },
+  "assumptions": [
+    "Mocked deterministic system data is acceptable for the interview unless a real NetData integration is requested later.",
+    "The root package can orchestrate both ChartComponents and DemoApp as npm workspaces.",
+    "The first implementation should prioritize clarity and interview discussion value over production monitoring completeness."
+  ],
+  "outOfScope": [
+    "Authentication and authorization.",
+    "Persistent database storage.",
+    "Production deployment.",
+    "Real alert notification delivery.",
+    "Historical metrics beyond the included local scenario data."
+  ]
+}

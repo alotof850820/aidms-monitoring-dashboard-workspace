@@ -1,0 +1,9 @@
+node_modules/
+dist/
+DemoApp/dist/
+ChartComponents/dist/
+tmp/
+.playwright-mcp/
+aidms-dashboard.png
+.env
+.env.local

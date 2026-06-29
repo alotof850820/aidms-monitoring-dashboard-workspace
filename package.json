@@ -1,0 +1,44 @@
+{
+  "name": "aidms-monitoring-dashboard-workspace",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "workspaces": [
+    "ChartComponents",
+    "DemoApp"
+  ],
+  "scripts": {
+    "start": "npm run start --workspace DemoApp",
+    "start:backend": "node server.js",
+    "dev": "concurrently \"node server.js\" \"npm run start --workspace DemoApp\"",
+    "test": "vitest run",
+    "typecheck": "npm run typecheck --workspace ChartComponents && npm run typecheck --workspace DemoApp",
+    "build": "npm run build --workspace ChartComponents && npm run build --workspace DemoApp"
+  },
+  "dependencies": {
+    "@emotion/react": "^11.13.5",
+    "@emotion/styled": "^11.13.5",
+    "@mui/material": "^6.1.10",
+    "@mui/x-charts": "^7.22.3",
+    "cors": "^2.8.5",
+    "express": "^4.21.1",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1"
+  },
+  "devDependencies": {
+    "@testing-library/jest-dom": "^6.6.3",
+    "@testing-library/react": "^16.0.1",
+    "@types/cors": "^2.8.17",
+    "@types/express": "^5.0.0",
+    "@types/node": "^22.9.0",
+    "@types/react": "^18.3.12",
+    "@types/react-dom": "^18.3.1",
+    "@vitejs/plugin-react": "^4.3.3",
+    "concurrently": "^9.1.0",
+    "jsdom": "^25.0.1",
+    "supertest": "^7.0.0",
+    "typescript": "^5.6.3",
+    "vite": "^5.4.11",
+    "vitest": "^2.1.4"
+  }
+}
